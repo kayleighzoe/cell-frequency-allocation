@@ -25,6 +25,7 @@ public class SvgReport : IPlanReport
         var px = cells.Select(c => pad + (c.E - minE) * scale).ToArray();
         var py = cells.Select(c => (H - 60) - pad - (c.N - minN) * scale).ToArray();
 
+        for (int i = 0; i < px.Length; i++)
             for (int j = i + 1; j < px.Length; j++)
             {
                 double dx = px[j] - px[i], dy = py[j] - py[i], d = Math.Sqrt(dx * dx + dy * dy);
