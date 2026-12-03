@@ -36,3 +36,6 @@ IOptimiser annealer = new AnnealingOptimiser(new GreedyOptimiser(), new Annealin
 var annealedPlan = annealer.Optimise(graph, 6);
 Console.WriteLine($"Annealing: cost {Scoring.Cost(graph, annealedPlan):F4}");
 
+var freqs = Enumerable.Range(110, 6).ToList();
+new ConsoleReport().Write(graph, annealedPlan, freqs);
+new SvgReport("map.svg").Write(graph, annealedPlan, freqs);
