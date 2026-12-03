@@ -32,3 +32,7 @@ Console.WriteLine($"DSATUR: cost {Scoring.Cost(graph, greedyPlan):F2}, conflicts
 var polished = (int[])greedyPlan.Clone();
 Console.WriteLine($"DSATUR + descent: cost {LocalSearch.Descend(graph, polished, 6):F4}");
 
+IOptimiser annealer = new AnnealingOptimiser(new GreedyOptimiser(), new AnnealingSettings());
+var annealedPlan = annealer.Optimise(graph, 6);
+Console.WriteLine($"Annealing: cost {Scoring.Cost(graph, annealedPlan):F4}");
+
