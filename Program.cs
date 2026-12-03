@@ -28,3 +28,7 @@ Console.WriteLine($"Round-robin: cost {Scoring.Cost(graph, roundRobin):F2}, conf
 IOptimiser greedy = new GreedyOptimiser();
 var greedyPlan = greedy.Optimise(graph, 6);
 Console.WriteLine($"DSATUR: cost {Scoring.Cost(graph, greedyPlan):F2}, conflicts {Scoring.Conflicts(graph, greedyPlan)}");
+
+var polished = (int[])greedyPlan.Clone();
+Console.WriteLine($"DSATUR + descent: cost {LocalSearch.Descend(graph, polished, 6):F4}");
+
