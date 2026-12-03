@@ -24,3 +24,7 @@ Console.WriteLine($"R = {model.Radius:F1} m; {graph.Edges.Count} constraint pair
 
 var roundRobin = Enumerable.Range(0, cells.Count).Select(i => i % 6).ToArray();
 Console.WriteLine($"Round-robin: cost {Scoring.Cost(graph, roundRobin):F2}, conflicts {Scoring.Conflicts(graph, roundRobin)}");
+
+IOptimiser greedy = new GreedyOptimiser();
+var greedyPlan = greedy.Optimise(graph, 6);
+Console.WriteLine($"DSATUR: cost {Scoring.Cost(graph, greedyPlan):F2}, conflicts {Scoring.Conflicts(graph, greedyPlan)}");
